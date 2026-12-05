@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPD Triage Assistant</title>
+<style>
+  :root { --bg:#f4f6f8; --card:#fff; --ink:#1d2733; --muted:#6b7785; --bot:#eef3f7; --me:#1f6f8b; --warn:#fff4e5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { display:grid; grid-template-columns: 1fr 340px; gap:16px; max-width:1180px; margin:20px auto; padding:0 16px; }
+  header { max-width:1180px; margin:20px auto 0; padding:0 16px; }
+  header h1 { margin:0; font-size:20px; } header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .card { background:var(--card); border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  #chat { height:68vh; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:80%; padding:10px 13px; border-radius:10px; white-space:pre-wrap; line-height:1.4; font-size:14px; }
+  .bot { background:var(--bot); align-self:flex-start; }
+  .bot.warn { background:var(--warn); border:1px solid #f0b46a; }
+  .me { background:var(--me); color:#fff; align-self:flex-end; }
+  form { display:flex; gap:8px; padding:12px; border-top:1px solid #e5e9ee; }
+  input { flex:1; padding:10px; border:1px solid #cfd6dd; border-radius:8px; font-size:14px; }
+  button { padding:10px 14px; border:0; border-radius:8px; background:var(--me); color:#fff; cursor:pointer; font-size:14px; }
+  button.secondary { background:#e5e9ee; color:var(--ink); }
+  aside { padding:14px; font-size:12px; }
+  aside h2 { font-size:14px; margin:0 0 8px; }
+  pre { background:#f7f9fa; padding:8px; border-radius:6px; overflow:auto; max-height:52vh; font-size:11px; }
+  .tools { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hospital Department Triage Assistant</h1>
+  <p>Group 146 · Synthetic data and mock OPD service only · Not a diagnostic tool. In an emergency call 112 / 108.</p>
+</header>
+<div class="wrap">
+  <main class="card">
+    <div id="chat"></div>
+    <form id="f">
+      <input id="m" autocomplete="off" placeholder="Describe your symptoms…" autofocus>
+      <button>Send</button>
+    </form>
+  </main>
+  <aside class="card">
+    <h2>Demo controls</h2>
+    <div class="tools">
+      <button class="secondary" id="reset">New session</button>
+      <button class="secondary" id="outage">Simulate outage</button>
+      <button class="secondary" id="bk">Show bookings</button>
+    </div>
+    <h2>Dialogue state</h2>
+    <pre id="state">{}</pre>
+  </aside>
+</div>
+<script>
+let sid = null;
+const chat = document.getElementById('chat');
+function add(text, who) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who + (text.startsWith('⚠️') ? ' warn' : '');
+  d.textContent = text.replace(/\*\*(.+?)\*\*/g, '$1');
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+}
+function showState(s) {
+  const keep = ['session_id','stage','awaiting','symptoms','duration','age','department','department_source',
+                'department_confirmed','date','session','slot_checked','patient_name','booking_requested','token'];
+  const view = {}; keep.forEach(k => view[k] = s[k]);
+  document.getElementById('state').textContent = JSON.stringify(view, null, 2);
+}
+async function start() {
+  const r = await (await fetch('/session', {method:'POST'})).json();
+  sid = r.session_id; chat.innerHTML = ''; add(r.reply, 'bot'); showState(r.state);
+}
+document.getElementById('f').onsubmit = async (e) => {
+  e.preventDefault();
+  const input = document.getElementById('m'); const text = input.value.trim(); if (!text) return;
+  add(text, 'me'); input.value = '';
+  const r = await (await fetch('/chat', {method:'POST', headers:{'Content-Type':'application/json'},
+                    body: JSON.stringify({session_id: sid, message: text})})).json();
+  sid = r.session_id; add(r.reply, 'bot'); showState(r.state);
+};
+document.getElementById('reset').onclick = start;
+document.getElementById('outage').onclick = async () => {
+  await fetch('/debug/outage', {method:'POST'}); add('[demo] The next mock OPD service call will fail.', 'bot');
+};
+document.getElementById('bk').onclick = async () => {
+  const b = await (await fetch('/bookings')).json();
+  document.getElementById('state').textContent = JSON.stringify(b, null, 2);
+};
+start();
+</script>
+</body>
+</html>

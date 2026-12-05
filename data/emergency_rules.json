@@ -1,0 +1,25 @@
+{
+  "_comment": "Any match stops normal triage and escalates. Phrases are matched on normalised text (negated mentions are ignored). Combos fire when ALL listed canonical symptoms are present in the dialogue state.",
+  "phrases": {
+    "medical": [
+      "severe chest pain", "crushing chest pain", "chest pain spreading", "pain spreading to left arm", "pain in left arm",
+      "cannot breathe", "can not breathe", "unable to breathe", "not breathing", "struggling to breathe", "choking",
+      "unconscious", "passed out", "fainted", "not responding", "unresponsive",
+      "seizure", "seizures", "convulsion", "convulsions", "fits",
+      "heavy bleeding", "bleeding heavily", "bleeding a lot", "will not stop bleeding", "coughing blood", "coughing up blood", "vomiting blood",
+      "stroke", "face drooping", "drooping face", "slurred speech", "sudden weakness on one side", "paralysis", "paralysed", "paralyzed",
+      "poisoning", "swallowed poison", "drank poison", "overdose",
+      "snake bite", "snakebite", "severe burn", "severe burns",
+      "head injury", "road accident", "serious accident",
+      "severe allergic reaction", "throat swelling", "tongue swelling", "anaphylaxis"
+    ],
+    "mental_health": [
+      "suicidal", "suicide", "kill myself", "end my life", "want to die", "hurt myself", "harm myself"
+    ]
+  },
+  "combos": [
+    {"all": ["chest pain", "breathlessness"], "reason": "chest pain together with breathlessness"},
+    {"all": ["chest pain", "sweating"], "reason": "chest pain together with sweating"},
+    {"all": ["headache", "numbness"], "reason": "headache together with numbness"}
+  ]
+}

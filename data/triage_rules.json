@@ -1,0 +1,51 @@
+{
+  "_comment": "Fixed, auditable symptom-to-department rules. Weights are relative scores; the highest total wins. These are routing rules, NOT diagnoses.",
+  "symptoms": {
+    "fever":            {"synonyms": ["fever", "temperature", "feverish", "high temp", "chills"], "departments": {"General Medicine": 2}},
+    "cough":            {"synonyms": ["cough", "coughing", "dry cough", "wet cough"], "departments": {"Pulmonology": 2, "General Medicine": 1}},
+    "cold":             {"synonyms": ["cold", "runny nose", "sneezing", "blocked nose", "stuffy nose", "nasal congestion"], "departments": {"ENT": 2, "General Medicine": 1}},
+    "sore throat":      {"synonyms": ["sore throat", "throat pain", "throat infection", "pain while swallowing"], "departments": {"ENT": 3}},
+    "ear pain":         {"synonyms": ["ear pain", "earache", "ear ache", "ear discharge", "hearing loss", "ringing in ears"], "departments": {"ENT": 3}},
+    "headache":         {"synonyms": ["headache", "head ache", "migraine", "head pain"], "departments": {"Neurology": 2, "General Medicine": 1}},
+    "dizziness":        {"synonyms": ["dizziness", "dizzy", "vertigo", "giddiness", "giddy", "lightheaded"], "departments": {"Neurology": 2, "ENT": 1}},
+    "numbness":         {"synonyms": ["numbness", "numb", "tingling", "pins and needles"], "departments": {"Neurology": 3}},
+    "chest pain":       {"synonyms": ["chest pain", "chest discomfort", "chest tightness", "pain in chest", "pain in my chest"], "departments": {"Cardiology": 3}},
+    "palpitations":     {"synonyms": ["palpitations", "palpitation", "racing heart", "heart racing", "irregular heartbeat", "fast heartbeat"], "departments": {"Cardiology": 3}},
+    "high blood pressure": {"synonyms": ["high blood pressure", "high bp", "hypertension", "bp is high"], "departments": {"Cardiology": 2, "General Medicine": 1}},
+    "breathlessness":   {"synonyms": ["breathlessness", "shortness of breath", "short of breath", "breathless", "wheezing"], "departments": {"Pulmonology": 3, "Cardiology": 1}},
+    "sweating":         {"synonyms": ["sweating", "sweaty", "cold sweat"], "departments": {"General Medicine": 1}},
+    "stomach pain":     {"synonyms": ["stomach pain", "stomach ache", "stomachache", "abdominal pain", "tummy pain", "belly pain", "pain in stomach", "pain in my stomach"], "departments": {"Gastroenterology": 3}},
+    "vomiting":         {"synonyms": ["vomiting", "vomit", "nausea", "nauseous", "throwing up"], "departments": {"Gastroenterology": 2, "General Medicine": 1}},
+    "diarrhoea":        {"synonyms": ["diarrhoea", "diarrhea", "loose motions", "loose motion", "loose stools"], "departments": {"Gastroenterology": 3}},
+    "acidity":          {"synonyms": ["acidity", "heartburn", "acid reflux", "indigestion", "gas trouble", "bloating"], "departments": {"Gastroenterology": 3}},
+    "constipation":     {"synonyms": ["constipation", "constipated"], "departments": {"Gastroenterology": 2}},
+    "back pain":        {"synonyms": ["back pain", "backache", "back ache", "lower back pain", "neck pain", "stiff neck"], "departments": {"Orthopaedics": 3}},
+    "joint pain":       {"synonyms": ["joint pain", "knee pain", "shoulder pain", "hip pain", "ankle pain", "wrist pain", "swollen joint", "joint swelling"], "departments": {"Orthopaedics": 3}},
+    "injury":           {"synonyms": ["fracture", "broken bone", "sprain", "sprained", "twisted ankle", "twisted my ankle"], "departments": {"Orthopaedics": 3}},
+    "skin rash":        {"synonyms": ["skin rash", "rash", "rashes", "itching", "itchy skin", "itchy", "hives", "acne", "pimples", "skin allergy"], "departments": {"Dermatology": 3}},
+    "hair loss":        {"synonyms": ["hair loss", "hair fall", "hairfall", "dandruff"], "departments": {"Dermatology": 2}},
+    "eye problem":      {"synonyms": ["eye pain", "red eye", "red eyes", "blurred vision", "blurry vision", "watery eyes", "eye irritation", "itchy eyes"], "departments": {"Ophthalmology": 3}},
+    "urinary problem":  {"synonyms": ["burning urination", "burning while urinating", "painful urination", "frequent urination", "blood in urine"], "departments": {"Urology": 3}},
+    "menstrual problem":{"synonyms": ["irregular periods", "missed period", "period pain", "menstrual pain", "heavy periods", "pregnant", "pregnancy"], "departments": {"Gynaecology": 3}},
+    "fatigue":          {"synonyms": ["fatigue", "tiredness", "tired", "weakness", "weak", "low energy"], "departments": {"General Medicine": 2}},
+    "body ache":        {"synonyms": ["body ache", "body pain", "body aches", "muscle pain", "muscle ache"], "departments": {"General Medicine": 2}}
+  },
+  "age_rules": [
+    {"max_age": 13, "department": "Paediatrics", "reason": "patients aged 13 or under are seen in Paediatrics OPD"}
+  ],
+  "default_department": "General Medicine",
+  "department_aliases": {
+    "General Medicine": ["general medicine", "general physician", "physician", "gp"],
+    "Cardiology": ["cardiology", "cardiologist", "cardio", "heart doctor", "heart specialist"],
+    "Pulmonology": ["pulmonology", "pulmonologist", "chest physician", "lung doctor", "lung specialist"],
+    "ENT": ["ent", "ear nose throat", "ear, nose and throat"],
+    "Neurology": ["neurology", "neurologist", "neuro"],
+    "Gastroenterology": ["gastroenterology", "gastroenterologist", "gastro", "stomach doctor"],
+    "Orthopaedics": ["orthopaedics", "orthopedics", "orthopaedic", "orthopedic", "ortho", "bone doctor"],
+    "Dermatology": ["dermatology", "dermatologist", "skin doctor", "skin specialist", "derma"],
+    "Ophthalmology": ["ophthalmology", "ophthalmologist", "eye doctor", "eye specialist"],
+    "Urology": ["urology", "urologist"],
+    "Gynaecology": ["gynaecology", "gynecology", "gynaecologist", "gynecologist", "gynae", "gyno"],
+    "Paediatrics": ["paediatrics", "pediatrics", "paediatrician", "pediatrician", "child specialist", "children's doctor"]
+  }
+}
