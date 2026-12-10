@@ -130,7 +130,7 @@ docs/               # screenshots
 | 3 | Dialogue manager, state and corrections | `dialogue.py`, `state.py`, `responses.py`, `tests/test_dialogue.py` |
 | 4 | Mock OPD service, API/UI, scenario runner | `mock_services.py`, `api.py`, `cli.py`, `static/`, `scripts/run_scenarios.py`, `tests/test_mock_service.py`, `tests/test_api.py` |
 
-Each member should commit their own module from their own GitHub account so the history matches the contribution matrix. Tag the submission with `git tag assignment-1`.
+Each member owns, explains and demonstrates the module listed above. The Phase I submission is tagged `assignment-1`.
 
 ## 7. Known limitations
 
